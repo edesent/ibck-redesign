@@ -1,9 +1,10 @@
 import {
-  Droplets,
+  BookOpen,
+  Flame,
   GraduationCap,
-  Heart,
   Music,
-  Users,
+  Snowflake,
+  Star,
   Utensils,
   type LucideIcon,
 } from "lucide-react";
@@ -14,7 +15,7 @@ import {
 /* ------------------------------------------------------------------ */
 
 /** Shown on the homepage callout and the announcements page. */
-export const ANNOUNCEMENTS_UPDATED = "November 15, 2026";
+export const ANNOUNCEMENTS_UPDATED = "November 29, 2026";
 
 export type Announcement = {
   icon: LucideIcon;
@@ -29,64 +30,87 @@ export type Announcement = {
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
-    icon: Music,
-    eyebrow: "Concert",
-    title: "Stephen Forester Holiday Concert",
-    body: "Join us for an evening of music. Cookie fellowship to follow.",
-    meta: [
-      { label: "When", value: "Saturday, November 21 · 6:30 p.m." },
-      { label: "Afterward", value: "Cookie fellowship" },
-    ],
-    disk: "#3E6B8A",
-    chip: "Stephen Forester Holiday Concert Nov 21",
-  },
-  {
-    icon: Droplets,
-    eyebrow: "Baptism",
-    title: "Stir the Waters: Baptism Sunday",
-    body: "Join us as we celebrate baptism together.",
-    meta: [{ label: "When", value: "Sunday, November 22" }],
-    disk: "#2F5D4A",
-    chip: "Baptism Sunday Nov 22",
-  },
-  {
-    icon: Users,
-    eyebrow: "Men's Ministry",
-    title: "Men's Ministry",
-    body: "Men of the church, join us for our Men's Ministry gathering.",
-    meta: [{ label: "When", value: "Tuesday, November 24 · 7:00 p.m." }],
+    icon: Flame,
+    eyebrow: "Today · Advent",
+    title: "First Sunday of Advent: Hope",
+    body: "Join us as we begin the Advent season together with the theme of Hope.",
+    meta: [{ label: "When", value: "Today, Sunday, November 29" }],
     disk: "#C14E33",
-    chip: "Men's Ministry Nov 24",
-  },
-  {
-    icon: Heart,
-    eyebrow: "Prayer & Fellowship",
-    title: "Prayer, Praise & Pie!",
-    body: "An evening of prayer, praise, and pie.",
-    meta: [{ label: "When", value: "Wednesday, November 25 · 6:30 p.m." }],
-    disk: "#D9A13B",
-    chip: "Prayer, Praise & Pie Nov 25",
-  },
-  {
-    icon: Utensils,
-    eyebrow: "Thanksgiving",
-    title: "Thanksgiving Dinner",
-    body: "Gather with the church family for a Thanksgiving meal.",
-    meta: [
-      { label: "When", value: "Thursday, November 26 · 12:00 – 2:00 p.m." },
-    ],
-    disk: "#2F5D4A",
-    chip: "Thanksgiving Dinner Nov 26",
+    chip: "First Sunday of Advent: Hope Today",
   },
   {
     icon: GraduationCap,
     eyebrow: "Membership",
     title: "Membership Class",
     body: "Interested in joining the church family? Come to the membership class.",
-    meta: [
-      { label: "When", value: "Sunday, November 29 · 10:00 a.m." },
-    ],
+    meta: [{ label: "When", value: "Today, Sunday, November 29 · 10:00 a.m." }],
     disk: "#5B4B8A",
-    chip: "Membership Class Nov 29",
+    chip: "Membership Class Today",
+  },
+  {
+    icon: BookOpen,
+    eyebrow: "Ladies' Ministry",
+    title: "Ladies Bible Study",
+    body: "Ladies of the church, join us for Bible study.",
+    meta: [{ label: "When", value: "Tuesday, December 8 · 10:30 a.m." }],
+    disk: "#2F5D4A",
+    chip: "Ladies Bible Study Dec 8",
+  },
+  {
+    icon: Music,
+    eyebrow: "Christmas Caroling",
+    title: "Christmas Caroling",
+    body: "Come sing Christmas carols with the church family at two stops around Keeseville.",
+    meta: [
+      { label: "6:00 p.m.", value: "Apple Valley" },
+      { label: "7:00 p.m.", value: "Keeseville Country Gardens" },
+      { label: "When", value: "Tuesday, December 8" },
+    ],
+    disk: "#3E6B8A",
+    chip: "Christmas Caroling Dec 8",
+  },
+  {
+    icon: Snowflake,
+    eyebrow: "Community Outreach",
+    title: "Christmas Booth Downtown Keeseville",
+    body: "Stop by our booth before the parade at 5 p.m. for warm drinks, a fire pit, and gospel handouts.",
+    meta: [
+      { label: "When", value: "Saturday, December 12 · 2:00 – 5:00 p.m." },
+      { label: "Where", value: "Downtown Keeseville" },
+    ],
+    disk: "#D9A13B",
+    chip: "Christmas Booth Dec 12",
+  },
+  {
+    icon: Utensils,
+    eyebrow: "Fellowship",
+    title: "Christmas Luncheon",
+    body: "Gather with the church family for a Christmas meal together.",
+    meta: [
+      { label: "When", value: "Sunday, December 13 · After the morning service" },
+    ],
+    disk: "#2F5D4A",
+    chip: "Christmas Luncheon Dec 13",
+  },
+  {
+    icon: BookOpen,
+    eyebrow: "Ladies' Ministry",
+    title: "Ladies Bible Study",
+    body: "Ladies of the church, join us for Bible study.",
+    meta: [{ label: "When", value: "Tuesday, December 22 · 10:30 a.m." }],
+    disk: "#2F5D4A",
+    chip: "Ladies Bible Study Dec 22",
+  },
+  {
+    icon: Star,
+    eyebrow: "Christmas Eve",
+    title: "Christmas Eve Candle-light Service",
+    body: "Close out Christmas Eve with a candle-light service at IBC.",
+    meta: [
+      { label: "When", value: "Thursday, December 24 · 6:30 p.m." },
+      { label: "Where", value: "Independent Baptist Church" },
+    ],
+    disk: "#C14E33",
+    chip: "Christmas Eve Service Dec 24",
   },
 ];
