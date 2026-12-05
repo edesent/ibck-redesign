@@ -1,10 +1,9 @@
 import {
   BookOpen,
-  Flame,
-  GraduationCap,
   Music,
   Snowflake,
   Star,
+  Users,
   Utensils,
   type LucideIcon,
 } from "lucide-react";
@@ -15,7 +14,7 @@ import {
 /* ------------------------------------------------------------------ */
 
 /** Shown on the homepage callout and the announcements page. */
-export const ANNOUNCEMENTS_UPDATED = "November 29, 2026";
+export const ANNOUNCEMENTS_UPDATED = "December 6, 2026";
 
 export type Announcement = {
   icon: LucideIcon;
@@ -30,22 +29,13 @@ export type Announcement = {
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
-    icon: Flame,
-    eyebrow: "Today · Advent",
-    title: "First Sunday of Advent: Hope",
-    body: "Join us as we begin the Advent season together with the theme of Hope.",
-    meta: [{ label: "When", value: "Today, Sunday, November 29" }],
+    icon: Users,
+    eyebrow: "Today · Outreach",
+    title: "Outreach Meeting",
+    body: "Meeting for Christmas Booth helpers on Saturday, December 12.",
+    meta: [{ label: "When", value: "Today, Sunday, December 6 · After the morning service" }],
     disk: "#C14E33",
-    chip: "First Sunday of Advent: Hope Today",
-  },
-  {
-    icon: GraduationCap,
-    eyebrow: "Membership",
-    title: "Membership Class",
-    body: "Interested in joining the church family? Come to the membership class.",
-    meta: [{ label: "When", value: "Today, Sunday, November 29 · 10:00 a.m." }],
-    disk: "#5B4B8A",
-    chip: "Membership Class Today",
+    chip: "Outreach Meeting Today",
   },
   {
     icon: BookOpen,
