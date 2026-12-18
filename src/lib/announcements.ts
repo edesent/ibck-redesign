@@ -1,12 +1,4 @@
-import {
-  BookOpen,
-  Music,
-  Snowflake,
-  Star,
-  Users,
-  Utensils,
-  type LucideIcon,
-} from "lucide-react";
+import { BookOpen, Star, type LucideIcon } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Weekly announcements — the single place to update each week.        */
@@ -14,7 +6,7 @@ import {
 /* ------------------------------------------------------------------ */
 
 /** Shown on the homepage callout and the announcements page. */
-export const ANNOUNCEMENTS_UPDATED = "December 6, 2026";
+export const ANNOUNCEMENTS_UPDATED = "December 18, 2026";
 
 export type Announcement = {
   icon: LucideIcon;
@@ -28,60 +20,6 @@ export type Announcement = {
 };
 
 export const ANNOUNCEMENTS: Announcement[] = [
-  {
-    icon: Users,
-    eyebrow: "Today · Outreach",
-    title: "Outreach Meeting",
-    body: "Meeting for Christmas Booth helpers on Saturday, December 12.",
-    meta: [{ label: "When", value: "Today, Sunday, December 6 · After the morning service" }],
-    disk: "#C14E33",
-    chip: "Outreach Meeting Today",
-  },
-  {
-    icon: BookOpen,
-    eyebrow: "Ladies' Ministry",
-    title: "Ladies Bible Study",
-    body: "Ladies of the church, join us for Bible study.",
-    meta: [{ label: "When", value: "Tuesday, December 8 · 10:30 a.m." }],
-    disk: "#2F5D4A",
-    chip: "Ladies Bible Study Dec 8",
-  },
-  {
-    icon: Music,
-    eyebrow: "Christmas Caroling",
-    title: "Christmas Caroling",
-    body: "Come sing Christmas carols with the church family at two stops around Keeseville.",
-    meta: [
-      { label: "6:00 p.m.", value: "Apple Valley" },
-      { label: "7:00 p.m.", value: "Keeseville Country Gardens" },
-      { label: "When", value: "Tuesday, December 8" },
-    ],
-    disk: "#3E6B8A",
-    chip: "Christmas Caroling Dec 8",
-  },
-  {
-    icon: Snowflake,
-    eyebrow: "Community Outreach",
-    title: "Christmas Booth Downtown Keeseville",
-    body: "Stop by our booth before the parade at 5 p.m. for warm drinks, a fire pit, and gospel handouts.",
-    meta: [
-      { label: "When", value: "Saturday, December 12 · 2:00 – 5:00 p.m." },
-      { label: "Where", value: "Downtown Keeseville" },
-    ],
-    disk: "#D9A13B",
-    chip: "Christmas Booth Dec 12",
-  },
-  {
-    icon: Utensils,
-    eyebrow: "Fellowship",
-    title: "Christmas Luncheon",
-    body: "Gather with the church family for a Christmas meal together.",
-    meta: [
-      { label: "When", value: "Sunday, December 13 · After the morning service" },
-    ],
-    disk: "#2F5D4A",
-    chip: "Christmas Luncheon Dec 13",
-  },
   {
     icon: BookOpen,
     eyebrow: "Ladies' Ministry",
