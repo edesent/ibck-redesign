@@ -21,15 +21,6 @@ export type Announcement = {
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
-    icon: BookOpen,
-    eyebrow: "Ladies' Ministry",
-    title: "Ladies Bible Study",
-    body: "Ladies of the church, join us for Bible study.",
-    meta: [{ label: "When", value: "Tuesday, December 22 · 10:30 a.m." }],
-    disk: "#2F5D4A",
-    chip: "Ladies Bible Study Dec 22",
-  },
-  {
     icon: Star,
     eyebrow: "Christmas Eve",
     title: "Christmas Eve Candle-light Service",
