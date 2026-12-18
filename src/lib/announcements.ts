@@ -1,4 +1,4 @@
-import { BookOpen, Star, type LucideIcon } from "lucide-react";
+import { Star, type LucideIcon } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Weekly announcements — the single place to update each week.        */
