@@ -736,13 +736,13 @@ function LiveStreamSection() {
             again any time.
           </p>
           <a
-            href="https://www.youtube.com/@ibckeeseville"
+            href="https://www.facebook.com/share/1A9M39J9qQ/"
             target="_blank"
             rel="noreferrer"
             className={`${LABEL} mt-8 inline-flex h-12 items-center gap-2 rounded-sm bg-[#0E212B] px-6 text-[15px] font-bold uppercase tracking-[0.14em] text-[#F7F3EA] transition hover:bg-[#1B3A4A]`}
           >
             <PlayCircle className="size-4 text-[#E7B657]" aria-hidden />
-            Watch on YouTube
+            Watch on Facebook
           </a>
           <p className="mt-4">
             <Link
