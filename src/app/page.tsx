@@ -763,8 +763,7 @@ function LiveStreamSection() {
               <HomeLatestMessage />
             </div>
             <figcaption className={`${DISPLAY} mt-3 px-1 text-[15px] italic leading-6 text-[#3F4A50]`}>
-              Our latest service from Facebook — this updates itself, no
-              webmaster required.
+              From our Facebook page — worship with us any time.
             </figcaption>
           </div>
         </figure>
