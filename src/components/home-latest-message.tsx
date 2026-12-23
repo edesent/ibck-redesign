@@ -1,4 +1,3 @@
-import { facebookMessagesConfig as config } from "../tools/facebook-messages/config";
 import { feedAddress, getFacebookMessages, playerSrc } from "../tools/facebook-messages/lib";
 import { LiveWatcher } from "../tools/facebook-messages/live-watcher";
 import { MessageGrid } from "../tools/facebook-messages/message-grid";
