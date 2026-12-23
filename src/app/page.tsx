@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 
 import ChatCard from "../components/chat-card";
+import HomeLatestMessage from "../components/home-latest-message";
+
+export const revalidate = 60;
 import { ANNOUNCEMENTS, ANNOUNCEMENTS_UPDATED } from "../lib/announcements";
 
 import heroMist from "../../public/site-background.jpg";
