@@ -24,14 +24,21 @@ export default async function HomeLatestMessage() {
       ) : messages.length > 0 ? (
         <MessageGrid messages={messages.slice(0, 1)} />
       ) : (
-        <a
-          href={config.facebookUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="flex aspect-video items-center justify-center rounded-sm bg-[#0E212B] px-6 text-center text-lg font-semibold text-[#F7F3EA]"
-        >
-          Watch our services on Facebook →
-        </a>
+        <>
+          <div className="ct-fbm-player">
+            <iframe
+              src={playerSrc("https://www.facebook.com/share/v/1E9k8ZeowT/").replace("autoplay=true", "autoplay=false")}
+              title="Independent Baptist Church service video"
+              allow="encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <p className="mt-2 px-1 text-sm">
+            <a href="https://www.facebook.com/share/v/1E9k8ZeowT/" target="_blank" rel="noreferrer" className="underline">
+              Watch this video on Facebook
+            </a>
+          </p>
+        </>
       )}
     </div>
   );
