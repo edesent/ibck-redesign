@@ -22,7 +22,7 @@ const barlow = Barlow_Condensed({
 const DISPLAY = "[font-family:var(--font-display)]";
 const LABEL = "[font-family:var(--font-label)]";
 
-const CHANNEL_URL = "https://www.youtube.com/@ibckeeseville";
+const CHANNEL_URL = "https://www.facebook.com/share/1A9M39J9qQ/";
 
 export const metadata: Metadata = {
   title: "Give",
