@@ -5,6 +5,7 @@ import { Fraunces, Barlow_Condensed } from "next/font/google";
 import { ArrowLeft, MapPin, Mail, MessageCircle, Phone, Play } from "lucide-react";
 
 import logoMark from "../../../public/ibck-logo.png";
+import { FacebookMessagesSection } from "../../tools/facebook-messages/facebook-messages-section";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -21,12 +22,10 @@ const barlow = Barlow_Condensed({
 const DISPLAY = "[font-family:var(--font-display)]";
 const LABEL = "[font-family:var(--font-label)]";
 
-const CHANNEL_ID = "UCcfdb16pdrphK3mrHH71MXQ";
-const CHANNEL_URL = "https://www.youtube.com/@ibckeeseville";
-const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+const FACEBOOK_URL = "https://www.facebook.com/share/1A9M39J9qQ/";
 
-/* Refresh the sermon list from YouTube at most once an hour. */
-export const revalidate = 3600;
+/* Check Facebook once a minute. */
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Sermons",
@@ -35,72 +34,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sermons" },
 };
 
-/* ------------------------------------------------------------------ */
-/* Data — pulled from the channel's public RSS feed (no API key)       */
-/* ------------------------------------------------------------------ */
-
-type Sermon = {
-  videoId: string;
-  title: string;
-  published: string;
-};
-
-function decode(s: string): string {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .trim();
-}
-
-function tag(block: string, name: string): string {
-  return block.match(new RegExp(`<${name}>([\\s\\S]*?)<\\/${name}>`))?.[1] ?? "";
-}
-
-async function getSermons(): Promise<Sermon[]> {
-  try {
-    const res = await fetch(FEED_URL, { next: { revalidate: 3600 } });
-    if (!res.ok) return [];
-    const xml = await res.text();
-    return xml
-      .split("<entry>")
-      .slice(1)
-      .map((block) => ({
-        videoId: tag(block, "yt:videoId"),
-        title: decode(tag(block, "media:title") || tag(block, "title")),
-        published: tag(block, "published"),
-      }))
-      .filter((s) => s.videoId);
-  } catch {
-    return [];
-  }
-}
-
-function formatDate(iso: string): string {
-  if (!iso) return "";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "America/New_York",
-  });
-}
-
-/* ------------------------------------------------------------------ */
-/* Page                                                                */
-/* ------------------------------------------------------------------ */
-
-export default async function SermonsPage() {
-  const sermons = await getSermons();
-  const latest = sermons[0];
-  const rest = sermons.slice(1);
-
+export default function SermonsPage() {
   return (
     <main
       className={`${fraunces.variable} ${barlow.variable} min-h-screen bg-[#F7F3EA] font-sans text-[#22333B]`}
@@ -120,165 +54,26 @@ export default async function SermonsPage() {
           </h1>
           <p className={`${DISPLAY} mt-5 max-w-2xl text-lg italic leading-8 text-[#F7F3EA]/80`}>
             Preaching straight through the books of the Bible, Sunday by Sunday.
-            Watch the latest service or browse the archive below.
+            Watch live or catch up on a recent service below.
           </p>
           <a
-            href={CHANNEL_URL}
+            href={FACEBOOK_URL}
             target="_blank"
             rel="noreferrer"
             className={`${LABEL} mt-8 inline-flex h-12 items-center gap-2 rounded-sm bg-[#D9A13B] px-6 text-[15px] font-bold uppercase tracking-[0.14em] text-[#0E212B] transition hover:bg-[#E7B657]`}
           >
             <Play className="size-4 fill-current" aria-hidden />
-            Watch on YouTube
+            Watch on Facebook
           </a>
         </div>
       </section>
 
-      {sermons.length === 0 ? (
-        <EmptyState />
-      ) : (
-        <>
-          {latest && <Featured sermon={latest} />}
-          {rest.length > 0 && <Grid sermons={rest} />}
-        </>
-      )}
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20 lg:px-8">
+        <FacebookMessagesSection />
+      </div>
 
       <SermonsFooter />
     </main>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Sections                                                            */
-/* ------------------------------------------------------------------ */
-
-function Featured({ sermon }: { sermon: Sermon }) {
-  const date = formatDate(sermon.published);
-  return (
-    <section className="relative mx-auto max-w-6xl px-5 py-16 sm:py-20 lg:px-8">
-      <div className="grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-center">
-        <div className="overflow-hidden rounded-sm bg-black shadow-[0_18px_50px_rgba(21,39,48,0.18)] ring-1 ring-[#152730]/10">
-          <div className="aspect-video w-full">
-            <iframe
-              src={`https://www.youtube.com/embed/${sermon.videoId}`}
-              title={sermon.title}
-              className="block h-full w-full border-0"
-              loading="lazy"
-              allow="encrypted-media; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-        </div>
-        <div>
-          <p className={`${LABEL} text-[13px] font-bold uppercase tracking-[0.28em] text-[#8A6A2F]`}>
-            Latest message
-          </p>
-          <h2 className={`${DISPLAY} mt-3 text-balance text-3xl font-medium leading-[1.12] text-[#152730] sm:text-4xl`}>
-            {sermon.title}
-          </h2>
-          {date && (
-            <p className={`${LABEL} mt-4 text-[14px] font-semibold uppercase tracking-[0.2em] text-[#5C5A4E]`}>
-              {date}
-            </p>
-          )}
-          <a
-            href={`https://www.youtube.com/watch?v=${sermon.videoId}`}
-            target="_blank"
-            rel="noreferrer"
-            className={`${LABEL} mt-7 inline-flex h-11 items-center gap-2 rounded-sm bg-[#0E212B] px-5 text-[14px] font-bold uppercase tracking-[0.14em] text-[#F7F3EA] transition hover:bg-[#1B3A4A]`}
-          >
-            <Play className="size-4 fill-current text-[#E7B657]" aria-hidden />
-            Watch this service
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Grid({ sermons }: { sermons: Sermon[] }) {
-  return (
-    <section className="relative bg-[#EFE9DB] py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className={`${DISPLAY} text-3xl font-medium text-[#152730] sm:text-4xl`}>
-            More messages
-          </h2>
-          <a
-            href={CHANNEL_URL}
-            target="_blank"
-            rel="noreferrer"
-            className={`${LABEL} text-[14px] font-bold uppercase tracking-[0.16em] text-[#8A6A2F] transition hover:text-[#0E212B]`}
-          >
-            See everything on YouTube →
-          </a>
-        </div>
-
-        <ul className="mt-10 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {sermons.map((s) => {
-            const date = formatDate(s.published);
-            return (
-              <li key={s.videoId}>
-                <a
-                  href={`https://www.youtube.com/watch?v=${s.videoId}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block"
-                >
-                  <div className="relative overflow-hidden rounded-sm bg-black shadow-[0_10px_30px_rgba(21,39,48,0.12)] ring-1 ring-[#152730]/10">
-                    <div className="aspect-video w-full">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`}
-                        alt=""
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <span className="absolute inset-0 flex items-center justify-center bg-[#0E212B]/10 opacity-0 transition group-hover:opacity-100">
-                      <span className="flex size-14 items-center justify-center rounded-full bg-[#D9A13B] text-[#0E212B] shadow-lg">
-                        <Play className="size-6 translate-x-0.5 fill-current" aria-hidden />
-                      </span>
-                    </span>
-                  </div>
-                  <h3 className={`${DISPLAY} mt-4 text-balance text-lg font-medium leading-[1.25] text-[#152730] transition group-hover:text-[#8A6A2F]`}>
-                    {s.title}
-                  </h3>
-                  {date && (
-                    <p className={`${LABEL} mt-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#7A776B]`}>
-                      {date}
-                    </p>
-                  )}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function EmptyState() {
-  return (
-    <section className="mx-auto max-w-3xl px-5 py-24 text-center lg:px-8">
-      <h2 className={`${DISPLAY} text-3xl font-medium text-[#152730] sm:text-4xl`}>
-        Messages are on the way.
-      </h2>
-      <p className="mt-4 text-lg leading-8 text-[#5C5A4E]">
-        Our latest sermons live on our YouTube channel. Head over to watch and
-        subscribe so you never miss a service.
-      </p>
-      <a
-        href={CHANNEL_URL}
-        target="_blank"
-        rel="noreferrer"
-        className={`${LABEL} mt-8 inline-flex h-12 items-center gap-2 rounded-sm bg-[#0E212B] px-6 text-[15px] font-bold uppercase tracking-[0.14em] text-[#F7F3EA] transition hover:bg-[#1B3A4A]`}
-      >
-        <Play className="size-4 fill-current text-[#E7B657]" aria-hidden />
-        Visit our YouTube channel
-      </a>
-    </section>
   );
 }
 
@@ -370,8 +165,8 @@ function SermonsFooter() {
               </Link>
             </li>
             <li>
-              <a href={CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[#F7F3EA]/70 transition hover:text-white">
-                YouTube channel
+              <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className="text-[#F7F3EA]/70 transition hover:text-white">
+                Facebook page
               </a>
             </li>
           </ul>
