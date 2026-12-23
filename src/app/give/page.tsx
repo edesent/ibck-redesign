@@ -157,7 +157,7 @@ function GiveFooter() {
             </li>
             <li>
               <a href={CHANNEL_URL} target="_blank" rel="noreferrer" className="text-[#F7F3EA]/70 transition hover:text-white">
-                YouTube channel
+                Facebook page
               </a>
             </li>
           </ul>
