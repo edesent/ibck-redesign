@@ -732,7 +732,7 @@ function LiveStreamSection() {
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-8 text-[#5C5A4E]">
             Snowed in, traveling, or homebound — the whole service streams live
-            on our YouTube channel every Sunday, and each one stays up to watch
+            on our Facebook page every Sunday, and each one stays up to watch
             again any time.
           </p>
           <a
