@@ -747,7 +747,7 @@ function LiveStreamSection() {
 
         <figure className="justify-self-center">
           <div className="rotate-1 rounded-sm bg-white p-3 pb-4 shadow-[0_18px_50px_rgba(21,39,48,0.18)] transition duration-300 hover:rotate-0">
-            <div className="aspect-video w-[480px] max-w-full overflow-hidden">
+            <div className="aspect-[9/16] w-[320px] max-w-full overflow-hidden">
               <iframe
                 src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D2105247530193229&show_text=false"
                 className="block h-full w-full border-0"
